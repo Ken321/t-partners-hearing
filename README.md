@@ -35,3 +35,13 @@
 ## 更新手順
 
 `main` の `dist` を編集した後、`git subtree split --prefix dist -b pages-update` で公開用の履歴を生成し、`git push github pages-update:gh-pages` で更新します。GitHub Pagesは `gh-pages` のルートを公開します。
+
+## テーマ別LP
+
+`dist/lp.html` は制作・ヒアリング用の3案一覧です。各LPは相互切り替えUIのない独立ページです。
+
+- グリーン: `lp-recruitment.html` — 衛生士さんの採用と定着
+- ブルー: `lp-management.html` — 持続可能な経営
+- パープル: `lp-succession.html` — 事業継承
+
+課題と支援メニューはいずれも仮説です。人材紹介・採用代行、継承仲介・法務・税務などの提供範囲は未確定です。
