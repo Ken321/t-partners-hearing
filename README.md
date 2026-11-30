@@ -10,6 +10,14 @@
 - 架空実績、推薦、無許可の顔写真・連絡先はありません。
 - noindexとrobots.txtは検索抑制の指定であり、アクセス制限ではありません。
 
+## 共有リンク
+
+- サービスサイト: https://ken321.github.io/t-partners-hearing/
+- LP: https://ken321.github.io/t-partners-hearing/lp.html
+- GitHub: https://github.com/Ken321/t-partners-hearing
+
+リポジトリとGitHub Pagesは一般公開です。検索抑制はアクセス制限ではありません。公開内容はヒアリング用の仮案のみです。
+
 ## 確認方法
 
 依存パッケージは不要です。`dist` を静的ホスティングするか、`python3 -m http.server 4173 --directory dist` を実行します。
@@ -21,3 +29,7 @@
 ## 公開
 
 `.openai/hosting.json` はSitesの公開設定です。GitHub Pagesに展開する場合は `dist` の内容を公開対象にしてください。デプロイ用の秘密情報をリポジトリに保存しないでください。
+
+## 更新手順
+
+`main` の `dist` を編集した後、`git subtree split --prefix dist -b pages-update` で公開用の履歴を生成し、`git push github pages-update:gh-pages` で更新します。GitHub Pagesは `gh-pages` のルートを公開します。
