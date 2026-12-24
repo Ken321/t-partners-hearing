@@ -135,7 +135,7 @@ html[data-art=support] .ft3 .vis>img{object-position:center 35%}
   html[data-art=support] .staff-note{margin-top:10px;font-size:11px}
 }
 @media(max-width:640px){
-  html[data-art=support] .fv h1{font-size:min(37px,calc(100cqi / 10.8))}
+  html[data-art=support] .fv h1{font-size:min(37px,calc(100cqi / 11.2))}
   html[data-art=support] .fv .txt{font-size:15.5px;max-width:none}
   html[data-art=support] .fv-m{aspect-ratio:1.25}
   html[data-art=support] .lfv .pic{aspect-ratio:1.2}
