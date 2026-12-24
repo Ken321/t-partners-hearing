@@ -1,54 +1,27 @@
-# T-Partners ヒアリング用プロトタイプ
+# T-Partners・歯科参謀　確認用サイト
 
-歯科医院の経営・運営に関する天雲さんのノウハウを活用したコンサルティング、という情報のみ確定しています。
+[制作物の一覧と確認事項](https://ken321.github.io/t-partners-hearing/)から各案を開けます。関係者がデザインと原稿を見比べるための仮案です。一般公開しているため、実際の個人情報は入力しないでください。お申し込みは送信されません。
 
-- `dist/index.html`: 標準サービスサイト（セクションで構成）
-- `dist/lp.html`: 獲得型LP
-- 独立したページです。相互切替UIはありません。
-- サービスサイトのヘッダー: ロゴ、支援内容、支援の流れ、運営者紹介、FAQ、相談CTA。スマートフォンではナビゲーションをメニューに格納します。
-- LPのヘッダー: ページ先頭へ戻るロゴと相談CTA。
-- 相談導線はローカルで完結するデモです。個人情報の収集、外部送信、保存、予約はありません。
-- 対象・支援内容・流れ・コピーは仮説です。価格・条件・運営主体・経歴・実績は未確認です。
-- 架空実績、推薦、無許可の顔写真・連絡先はありません。
-- noindexとrobots.txtは検索抑制の指定であり、アクセス制限ではありません。
+## 確認するページ
 
-## 共有リンク
+| 制作物 | リンク |
+| --- | --- |
+| 歯科参謀 | [線画](https://ken321.github.io/t-partners-hearing/sanbo/?art=line) ・ [アイソメ](https://ken321.github.io/t-partners-hearing/sanbo/?art=iso) ・ [模型](https://ken321.github.io/t-partners-hearing/sanbo/?art=photo) |
+| T-Partners | [会社トップ](https://ken321.github.io/t-partners-hearing/company/) |
+| 売上のLP | [A案](https://ken321.github.io/t-partners-hearing/sanbo/lp/uriage/?h=a) ・ [B案](https://ken321.github.io/t-partners-hearing/sanbo/lp/uriage/?h=b) ・ [C案](https://ken321.github.io/t-partners-hearing/sanbo/lp/uriage/?h=c) |
+| 採用のLP | [A案](https://ken321.github.io/t-partners-hearing/sanbo/lp/saiyo/?h=a) ・ [B案](https://ken321.github.io/t-partners-hearing/sanbo/lp/saiyo/?h=b) ・ [C案](https://ken321.github.io/t-partners-hearing/sanbo/lp/saiyo/?h=c) |
+| チラシ | [A4両面](https://ken321.github.io/t-partners-hearing/chirashi/歯科参謀_チラシ_A4両面.pdf) ・ [確認中の印つき](https://ken321.github.io/t-partners-hearing/chirashi/歯科参謀_チラシ_確認中の印つき.pdf) |
+| 原稿 | [依頼書から変えた箇所と追加した箇所](https://ken321.github.io/t-partners-hearing/henkouten.html) |
 
-- サービスサイト: https://ken321.github.io/t-partners-hearing/
-- LP: https://ken321.github.io/t-partners-hearing/lp.html
-- GitHub: https://github.com/Ken321/t-partners-hearing
+左下の「確認用」で絵柄やT番号の表示を切り替えられます。LPでは同じ場所で見出し案も選べます。修正意見にはページ名、絵柄、該当するT番号や見出し案を添えてください。公開リポジトリのコメントに非公開の資料や個人情報を書き込まないでください。
 
-リポジトリとGitHub Pagesは一般公開です。検索抑制はアクセス制限ではありません。公開内容はヒアリング用の仮案のみです。
+## 共同編集と公開
 
-## 確認方法
-
-依存パッケージは不要です。`dist` を静的ホスティングするか、`python3 -m http.server 4173 --directory dist` を実行します。
-
-## ヒアリングで確認する事項
-
-対象医院、主な課題、支援範囲、方法、期間、価格、相談条件、運営主体、経歴、公開許可済み実績、問い合わせ先、個人情報の取り扱い。
-
-## 公開
-
-`.openai/hosting.json` はSitesの公開設定です。GitHub Pagesに展開する場合は `dist` の内容を公開対象にしてください。デプロイ用の秘密情報をリポジトリに保存しないでください。
-
-## 更新手順
-
-`main` の `dist` を編集した後、`git subtree split --prefix dist -b pages-update` で公開用の履歴を生成し、`git push github pages-update:gh-pages` で更新します。GitHub Pagesは `gh-pages` のルートを公開します。
-
-## テーマ別LP
-
-`dist/lp.html` は制作・ヒアリング用の3案一覧です。各LPは相互切り替えUIのない独立ページです。
-
-- グリーン: `lp-recruitment.html` — 衛生士さんの採用と定着
-- ブルー: `lp-management.html` — 持続可能な経営
-- パープル: `lp-succession.html` — 事業継承
-
-課題と支援メニューはいずれも仮説です。人材紹介・採用代行、継承仲介・法務・税務などの提供範囲は未確定です。
-
-## サービスサイトのカラー
-
-てんくもさんの参照画像の水色（代表値 #018CCF）を基準にしています。文字・ボタンには可読性を考慮した濃色 #0075AE を併用。`service-theme.css` はサービスサイトだけに適用しています。
+1. [共同編集の手順](AGENTS.md)に従い、本人のアカウントと権限、最新の変更を確認してください。
+2. 制作元は `main` の `dist/` です。`python3 -m http.server 4173 --bind 127.0.0.1 --directory dist` で確認できます。依存パッケージは不要です。
+3. PCとスマートフォンで絵柄の切り替え、見出し、確認印、PDF、フォームのデモ動作を確かめてから変更をコミットしてください。フォントとライセンスは `dist/assets/fonts/` に同梱しています。
+4. 公開するときは `main` の最新の `dist` と同じファイル一式を `gh-pages` のルートに反映します。`git subtree split --prefix=dist` の出力を使う場合は公開ブランチから早送りできることを確認してください。GitHub連携で反映する場合は現在の `gh-pages` を親とし、`dist` と同じツリーを使います。共有ブランチへの強制プッシュは禁止です。
+5. [Pagesのデプロイ結果](https://github.com/Ken321/t-partners-hearing/actions)と上記URLを確認してください。各HTMLの検索除外指定に閲覧制限の効果はありません。 
 
 ## 共同編集者とCodexの認証
 
