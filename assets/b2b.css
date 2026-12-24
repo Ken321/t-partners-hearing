@@ -1,0 +1,150 @@
+/* T-Partners 会社トップ。見出しと説明を一続きに読み、図版は独立して選べる。 */
+.cfv:not([data-visual=archive]){
+  position:relative;isolation:isolate;overflow:hidden;display:grid;
+  align-items:center;padding:0;min-height:clamp(630px,calc(100svh - 77px),860px);
+}
+.cfv:not([data-visual=archive]) .t{
+  display:flex;align-items:flex-start;flex-direction:column;gap:clamp(20px,2.3vw,36px);
+  padding-block:clamp(52px,5.3vw,100px);pointer-events:none;z-index:1
+}
+.cfv:not([data-visual=archive]) .t>div{width:min(46vw,590px);pointer-events:auto}
+.cfv:not([data-visual=archive]) .t>div+div>p{max-width:29em;line-height:2;text-wrap:pretty}
+.cfv:not([data-visual=archive]) .co-n{display:flex;align-items:center;gap:14px;margin-bottom:22px;font-size:16px}
+.cfv:not([data-visual=archive]) .co-n::before{content:"";width:36px;height:2px;background:#b78352}
+.cfv:not([data-visual=archive]) h1{font:600 clamp(38px,4.5vw,64px)/1.39 var(--san);letter-spacing:-.02em}
+.cfv:not([data-visual=archive]) h1 .ph{display:block}
+.cfv:not([data-visual=archive]) h1 .ph:last-of-type{display:inline-block}
+.cfv:not([data-visual=archive]) .cta-row{gap:14px;margin-top:30px}
+.cfv:not([data-visual=archive]) .pic{
+  display:block;position:absolute;inset:0 0 0 auto;width:50%;height:100%;margin:0;
+  background:none;aspect-ratio:auto;border-radius:0;padding:0
+}
+.cfv:not([data-visual=archive]) .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cfv[data-visual=identity]{background:linear-gradient(114deg,#fff 4%,#fbf9f5 40%,#eee5d9 100%);color:#31251e}
+.cfv[data-visual=identity] .pic{width:53%;right:max(0px,calc((100vw - 1610px)*.5));max-width:840px}
+.cfv[data-visual=identity] .pic img{object-position:center}
+.cfv[data-visual=structure]{background:#020b31;color:#fff}
+.cfv[data-visual=structure] .co-n{color:#fff}
+.cfv[data-visual=structure] .co-n::before{background:#f3b775}
+.cfv[data-visual=structure] .btn:not(.line){color:#0a2545;background:#fff}
+.cfv[data-visual=structure] .btn:not(.line):hover{background:#e2effa}
+.cfv[data-visual=structure] .btn.line{color:white;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .8)}
+.cfv[data-visual=structure] .btn.line:hover{background:rgb(255 255 255 / .15)}
+.cfv[data-visual=structure] :focus-visible{outline-color:#edad63}
+.cfv[data-visual=structure] .pic{width:100%}
+.cfv[data-visual=structure] .pic img{object-fit:cover;object-position:32% 55%}
+.cfv[data-visual=structure] .pic::after{
+  content:"";position:absolute;inset:0;background:linear-gradient(90deg,#020b31 0%,#020b31eb 35%,#020b3166 49%,transparent 61%);pointer-events:none
+}
+.cfv[data-visual=meeting]{background:#fff}
+.cfv[data-visual=meeting] .pic{
+  right:0;left:auto;width:min(50.5%,calc(50% + 140px));height:auto;
+  top:50%;bottom:auto;transform:translateY(-50%);aspect-ratio:1.43;max-height:94%
+}
+.cfv[data-visual=meeting] .pic img{object-fit:cover;object-position:50% 50%;border-radius:clamp(44px,7vw,115px) 0 0 0}
+.cfv[data-visual=meeting] .pic::before{
+  content:"";position:absolute;left:26px;bottom:-16px;background:#ae7d50;width:48%;height:16px
+}
+.cfv[data-visual=meeting] .pic::after{
+  content:"写真はイメージです。";position:absolute;bottom:-28px;right:18px;font:400 12px/1.5 var(--san);color:var(--sub)
+}
+@media(min-width:901px) and (max-width:1120px){
+  .cfv:not([data-visual=archive]) .t>div{width:43vw}
+  .cfv:not([data-visual=archive]) .btn{padding-inline:19px;font-size:16px;min-height:52px}
+}
+@media(max-width:900px){
+  .cfv:not([data-visual=archive]){display:flex;flex-direction:column;min-height:0}
+  .cfv:not([data-visual=archive]) .t{padding-block:36px 0;gap:18px}
+  .cfv:not([data-visual=archive]) .t>div{width:100%}
+  .cfv:not([data-visual=archive]) .t>div+div>p{max-width:36em;line-height:1.8}
+  .cfv:not([data-visual=archive]) .co-n{margin-bottom:14px;font-size:15px}
+  .cfv:not([data-visual=archive]) .cta-row{margin-top:22px}
+  .cfv:not([data-visual=archive]) h1{font-size:clamp(28px,7.7vw,50px)}
+  .cfv:not([data-visual=archive]) .pic{
+    position:relative;top:auto;transform:none;right:auto;width:100%;height:auto;
+    max-width:565px;max-height:none;aspect-ratio:1.42;margin:20px auto 0
+  }
+  .cfv[data-visual=identity] .pic img{object-fit:cover;object-position:center 47%}
+  .cfv[data-visual=structure] .pic{width:100%;max-width:none;aspect-ratio:1.96;margin-top:-16px}
+  .cfv[data-visual=structure] .pic img{object-fit:cover;object-position:97% 70%}
+  .cfv[data-visual=structure] .pic::after{background:linear-gradient(#020b31,transparent 37%)}
+  .cfv[data-visual=meeting] .pic{width:calc(100% - var(--gut));max-width:none;aspect-ratio:1.6;margin:32px 0 34px auto}
+  .cfv[data-visual=meeting] .pic::before{left:0;bottom:-8px;height:8px}
+}
+@media(max-width:640px){
+  .cfv:not([data-visual=archive]) .cta-row{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+  .cfv:not([data-visual=archive]) .btn{font-size:clamp(13px,3.9vw,16px);padding:8px;min-height:50px}
+}
+/* 歯科参謀の支援スタッフ。共通の背景に人物を直接重ねる。 */
+.staff-note{display:none}
+html[data-art=support] .staff-note{display:block;color:#535d69;font-size:12px;line-height:1.6;margin-top:16px}
+html[data-art=support] .fv :is(.pin,.fake,.lgx){display:none}
+html[data-art=support] img[data-art]{filter:none}
+html[data-art=support] :is(.fv,.lfv){
+  --field:#e0e9f3;--arc:#c5d5e8;--key:#233e60;
+  isolation:isolate;position:relative;overflow:hidden;color:#162d4a;
+  background:linear-gradient(114deg,#fcfdff 5%,#f1f5fa 50%,var(--field))
+}
+html[data-art=support] .lp-saiyo .lfv{
+  --field:#efe3d4;--arc:#ead7bd;--key:#845732;
+  background:linear-gradient(65deg,var(--field),#fbf8f3 57%,#fff)
+}
+html[data-art=support] :is(.fv-m,.lfv .pic){isolation:isolate;background:transparent;container-type:normal}
+html[data-art=support] :is(.fv-m,.lfv .pic)::before,
+html[data-art=support] :is(.fv-m,.lfv .pic)::after{
+  content:"";display:block;pointer-events:none;position:absolute;z-index:-1;
+  width:128%;aspect-ratio:1;top:20%;left:6%;border-radius:50%;background:var(--arc)
+}
+html[data-art=support] :is(.fv-m,.lfv .pic)::after{
+  background:none;top:15%;left:1%;width:136%;border:1px solid var(--key);opacity:.28
+}
+html[data-art=support] .lp-saiyo .lfv .pic::before{left:auto;right:6%}
+html[data-art=support] .lp-saiyo .lfv .pic::after{left:auto;right:1%}
+html[data-art=support] :is(.fv .in,.lfv .in){min-height:clamp(570px,calc(100svh - 77px),810px)}
+html[data-art=support] .fv .in{display:flex;align-items:center;padding:0 var(--edge)}
+html[data-art=support] .fv-t{width:49%;padding-block:48px}
+html[data-art=support] .fv h1{font-size:clamp(31px,3.85vw,54px);line-height:1.43}
+html[data-art=support] .fv .lab{display:flex;align-items:center;gap:12px;color:var(--brown-d)}
+html[data-art=support] .fv .lab::before{content:"";width:30px;height:2px;background:var(--brown)}
+html[data-art=support] .fv .txt{max-width:min(29em,94%);color:var(--ink)}
+html[data-art=support] .fv .cta-row{align-items:start;flex-direction:column;gap:10px}
+html[data-art=support] .fv-m{
+  width:min(54%,calc(50% + 62px),810px);height:94%;aspect-ratio:auto;bottom:0;
+  right:max(0px,calc((100vw - 1650px) / 2))
+}
+html[data-art=support] :is(.fv-m,.lfv .pic)>img{
+  position:absolute;width:100%;height:100%;inset:0;object-fit:contain;object-position:50% 100%;padding:0
+}
+html[data-art=support] .lfv .pic{align-self:end;height:94%;max-width:764px}
+html[data-art=support] .lfv .tx{z-index:1;position:relative}
+html[data-art=support] .lfv .txt{color:var(--ink)}
+html[data-art=support] .lfv .tr{font-size:clamp(14px,1.1vw,17px)}
+html[data-art=support] .lp-saiyo .lfv .pic{justify-self:end;width:100%}
+html[data-art=support] .apply .l img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+html[data-art=support] .ft3 .vis>img{object-position:center 35%}
+@media(max-width:900px){
+  html[data-art=support] :is(.fv .in,.lfv .in){display:flex;flex-direction:column;align-items:stretch;padding:0;min-height:0}
+  html[data-art=support] :is(.fv-t,.lfv .tx){width:100%;padding:26px var(--gut) 0}
+  html[data-art=support] .fv h1{font-size:min(5.8vw,43px)}
+  html[data-art=support] .fv .txt{max-width:34em;font-size:16px}
+  html[data-art=support] :is(.fv-m,.lfv .pic){
+    position:relative;flex:auto;width:min(100%,570px);height:auto;aspect-ratio:1.42;align-self:center;
+    margin:18px auto 0;inset:auto;min-height:0;order:1
+  }
+  html[data-art=support] :is(.fv-m,.lfv .pic)>img{object-fit:cover;object-position:50% 0}
+  html[data-art=support] .staff-note{margin-top:10px;font-size:11px}
+}
+@media(max-width:640px){
+  html[data-art=support] .fv h1{font-size:min(37px,calc(100cqi / 10.8))}
+  html[data-art=support] .fv .txt{font-size:15.5px;max-width:none}
+  html[data-art=support] .fv-m{aspect-ratio:1.25}
+  html[data-art=support] .lfv .pic{aspect-ratio:1.2}
+}
+.rv{max-width:calc(100vw - 24px)}
+.rv .ab.art{flex-wrap:wrap}
+.rv .ab.art button{padding-inline:7px;white-space:nowrap}
+@media(max-width:395px){
+  .rv>div{padding-inline:10px}
+  .rv .ab.art,.corp .rv .ab.art{gap:4px;font-size:12px}
+  .rv .ab.art button,.corp .rv .ab.art button{padding-inline:5px;font-size:12px}
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-255 -110 660 570">
+<title>T-Partners シンボルの設計図</title>
+<defs>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1">
+ <stop stop-color="#a5653e"/><stop offset=".42" stop-color="#d3a16e"/><stop offset=".68" stop-color="#ab6938"/><stop offset="1" stop-color="#824828"/></linearGradient>
+ <linearGradient id="ink" x2=".88" y2=".74"><stop stop-color="#5e4636"/><stop offset=".67" stop-color="#392b22"/><stop offset="1" stop-color="#221c1a"/></linearGradient>
+ <linearGradient id="under" x2=".04" y2="1"><stop stop-color="#53301f"/><stop offset=".59" stop-color="#ad6b3c"/><stop offset="1" stop-color="#bf8250"/></linearGradient>
+ <radialGradient id="gridfade" r=".61"><stop stop-color="#fff"/><stop offset=".65" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <mask id="fade"><path fill="url(#gridfade)" d="M-255 -110H405V460H-255Z"/></mask>
+ <pattern id="grid" patternUnits="userSpaceOnUse" height="28" width="28"><path d="M0 28V0H28" fill="none" stroke="#aa845d" stroke-width=".65" opacity=".36"/></pattern>
+ <g id="cross" fill="none" stroke="#916239" stroke-width="1"><path d="M-6 0H6M0 -6V6"/></g>
+ <g id="outline"><path d="M-130.6 139L0 139L0 341.6L56 341.6L56 139L159.29 138.99A28 28 0 0 0 186.6 110.66A28 28 0 0 0 158.6 83L-130.6 83L-130.6 139Z"/><path d="M139 341.6L139 223.76L137.31 224.09L137.8 223.99L137.8 217.88C113.39 222.46 94.68 236.29 84.2 258.91L84.2 276.86A104.96 104.96 0 0 0 83.02 282L83 341.6L139 341.6Z"/><path d="M82.98 282C83.58 279.79 84.01 277.5 84.63 275.25C94.53 239.12 120.88 222.29 157.71 222.02C173.72 221.91 188.23 219.17 202.96 212.75A111 111 0 0 0 267.19 88.01A111.02 111.02 0 0 0 157.09 0L0 0L0 56L159.61 56.01A55 55 0 0 1 213.6 111.67A54.98 54.98 0 0 1 157.82 165.99A64.86 64.86 0 0 0 131.82 171.98C109.64 182.05 89.61 205.19 84.25 229.14A50.47 50.47 0 0 0 82.98 241.5L82.98 282Z"/></g>
+</defs>
+<g mask="url(#fade)">
+<path d="M-255 -110H405V460H-255Z" fill="url(#grid)"/>
+<g fill="none" stroke="#9c714f" stroke-width=".65" opacity=".67">
+<path d="M-196 0H351M-196 56H339M-253 83H372M-253 139H357M-196 341.6H342M0 -100V439M56 -89V445M83 144V440M139 144V440M-130.6 -26V278M269.8 -91V390"/>
+<path d="M-150 111H365M158.7 -78V288M-115 396L339 -58" stroke-dasharray="4 5"/>
+<circle cx="158.7" cy="111" r="111"/><circle cx="158.7" cy="111" r="138.5"/><circle cx="158.7" cy="111" r="194"/><circle cx="158.7" cy="111" r="55"/>
+<path d="M-33 282a191.3 191.3 0 0 1 191.7 -192 M27 282A131.5 131.5 0 0 1 158.7 150.5"/>
+</g>
+<g opacity=".87"><use xlink:href="#cross" x="-130.6" y="83"/><use xlink:href="#cross" x="-130.6" y="139"/><use xlink:href="#cross" x="0" y="0"/><use xlink:href="#cross" x="0" y="341.6"/><use xlink:href="#cross" x="56" y="341.6"/><use xlink:href="#cross" x="139" y="341.6"/><use xlink:href="#cross" x="158.7" y="111"/><use xlink:href="#cross" x="269.8" y="111"/><use xlink:href="#cross" x="269.8" y="341.6"/><use xlink:href="#cross" x="158.7" y="-27.5"/></g>
+</g>
+<g fill="none" stroke="#ac7345" stroke-width=".8">
+<use xlink:href="#outline" transform="translate(24 -24)" opacity=".35"/><use xlink:href="#outline" transform="translate(16 -16)" opacity=".55"/><use xlink:href="#outline" transform="translate(8 -8)" opacity=".74"/>
+</g>
+<path fill="url(#ink)" d="M-130.6 139L0 139L0 341.6L56 341.6L56 139L159.29 138.99A28 28 0 0 0 186.6 110.66A28 28 0 0 0 158.6 83L-130.6 83L-130.6 139Z"/>
+<path fill="url(#under)" d="M139 341.6L139 223.76L137.31 224.09L137.8 223.99L137.8 217.88C113.39 222.46 94.68 236.29 84.2 258.91L84.2 276.86A104.96 104.96 0 0 0 83.02 282L83 341.6L139 341.6Z"/>
+<path fill="url(#copper)" d="M82.98 282C83.58 279.79 84.01 277.5 84.63 275.25C94.53 239.12 120.88 222.29 157.71 222.02C173.72 221.91 188.23 219.17 202.96 212.75A111 111 0 0 0 267.19 88.01A111.02 111.02 0 0 0 157.09 0L0 0L0 56L159.61 56.01A55 55 0 0 1 213.6 111.67A54.98 54.98 0 0 1 157.82 165.99A64.86 64.86 0 0 0 131.82 171.98C109.64 182.05 89.61 205.19 84.25 229.14A50.47 50.47 0 0 0 82.98 241.5L82.98 282Z"/>
+</svg>
