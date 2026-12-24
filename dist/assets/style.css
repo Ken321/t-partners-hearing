@@ -104,8 +104,20 @@ html[data-art=line] .pin.p1{--x:29.25;--y:62.5;--h:14cqh;--i:calc(136px - 3.6cqw
 @media (min-width:901px){html:is([data-art=line],[data-art=iso]) .fv .cta-row{flex-direction:column;align-items:flex-start;gap:10px}}
 
 /* 線画とアイソメは手足や机の端まで見せる。 */
-html:is([data-art=line],[data-art=iso]) :is(.lfv .pic,.cfv .pic,.ft3 .vis,.sv .pic,.sup) img[data-art]{object-fit:contain;object-position:center}
-html:is([data-art=line],[data-art=iso]) .lfv .pic{background:#fff}
+html:is([data-art=line],[data-art=iso]) :is(.lfv .pic,.ft3 .vis,.sv .pic,.sup) img[data-art]{object-fit:contain;object-position:center}
+/* 売上・採用LPの冒頭と申し込み欄。紙の白を背景色になじませる。 */
+.lfv .pic, .mist#apply .l{background:var(--mist);isolation:isolate}
+html:is([data-art=line],[data-art=iso]) :is(.lfv .pic,.mist#apply .l) img[data-art]{
+  mix-blend-mode:multiply;filter:brightness(1.015)!important
+}
+/* 模型は背景を含む写真なので、文章に接する側だけをなだらかにぼかす。 */
+html[data-art=photo] .lfv .pic img{mask-image:linear-gradient(var(--fade,to right),transparent,#000 22%)}
+.lp-saiyo .lfv .pic{--fade:to left}
+@media (max-width:900px){html[data-art=photo] .lfv .pic{--fade:to bottom}}
+html[data-art=photo] .mist#apply .l img{
+  mask-image:linear-gradient(to right,transparent,#000 13%,#000 87%,transparent),linear-gradient(transparent,#000 16%,#000 84%,transparent);
+  mask-composite:intersect
+}
 html:is([data-art=line],[data-art=iso]) .lfv .pic img{padding:clamp(14px,2.4vw,45px)}
 html:is([data-art=line],[data-art=iso]) .sup img{padding:14px 10px 0}
 @media (min-width:901px){
@@ -121,7 +133,7 @@ html:is([data-art=line],[data-art=iso]) .sup img{padding:14px 10px 0}
 @container (max-width:565px){
  html[data-art=line] .pin.p1{--i:calc(126px - 3.25cqw);--h:27cqh}
 }
-html:is([data-art=line],[data-art=iso]) .cfv .pic{margin-bottom:clamp(16px,3vh,42px)}
+
 html:is([data-art=line],[data-art=iso]) .sv .pic img{background:#fff}
 @media (max-width:900px){
  html:is([data-art=line],[data-art=iso]) .lfv .pic img{padding:12px 18px}
@@ -144,7 +156,7 @@ html:is([data-art=line],[data-art=iso]) .sv .pic img{background:#fff}
 .stack ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font-size:13px}.stack li:before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;background:var(--ai)}.stack li.s1:before{background:var(--ai-m)}.stack li.s2:before{background:var(--ai-l)}
 .funnel li{display:flex;align-items:center;gap:10px;font-size:13.5px;margin-bottom:9px}.funnel span{width:3em}.funnel i{height:28px;background:var(--ai)}.funnel li:nth-child(2) i{background:#46607F}.funnel li:nth-child(3) i{background:var(--ai-m)}.funnel li:nth-child(4) i{background:#B4C2D0}.funnel b{font-weight:600;color:var(--ai)}
 .on-fill{paint-order:stroke;stroke:var(--ai-l);stroke-width:5px}.memo b{display:block;font-size:13px;font-weight:600;color:var(--brown-d);line-height:1.6}.zero{margin-top:10px;font-weight:600;font-size:14px;color:var(--ai)}
-.lfv .pic img,.sup img,.ft3 img,.cfv .pic img,.sv .pic img,.apply .l img{filter:brightness(1.05) contrast(1.04) saturate(1.06)}
+.lfv .pic img,.sup img,.ft3 img,.sv .pic img,.apply .l img{filter:brightness(1.05) contrast(1.04) saturate(1.06)}
 /* 実績 */
 .res{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(32px,4vw,52px);border-block:1px solid #BFCAD4}.res li{padding:28px 32px}.res li:first-child{padding-left:0}.res li+li{border-left:1px solid #BFCAD4}.res b{display:block;font-size:clamp(28px,2.6vw,36px);line-height:1.3;color:var(--ai);font-weight:600}.res span{font-size:14px}.res+p{margin-top:16px}
 /* 料金 */
@@ -176,7 +188,15 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;font:400
 /* FV：ヘッダーと合わせて1画面に収める */
 .fv .in{position:relative;min-height:max(560px,calc(100vh - 77px));min-height:max(560px,calc(100svh - 77px));padding:clamp(28px,5.2vh,64px) var(--edge) 0}
 .fv-m{position:absolute;right:calc(var(--edge)*.3);bottom:10px;width:min(60vw,calc((100vh - 77px)*1.07),1240px);width:min(60vw,calc((100svh - 77px)*1.07),1240px);aspect-ratio:2200/1489;container-type:size}.fv-m>img{width:100%}
-.cfv{padding:clamp(32px,5.6vh,72px) 0 0;display:flex;flex-direction:column;min-height:max(600px,calc(100vh - 77px));min-height:max(600px,calc(100svh - 77px))}.cfv .t{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);align-items:end}.cfv .co-n{font-weight:600;font-size:17px;margin-bottom:14px;color:var(--brown-d)}.cfv .cta-row{margin-top:26px}.cfv .pic{position:relative;flex:1;min-height:240px;margin-top:clamp(28px,5vh,56px)}.cfv .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 40%}
+.cfv{padding:clamp(32px,5.6vh,72px) 0 0}
+.cfv h1{font-family:var(--san);font-weight:600;letter-spacing:-.018em;line-height:1.34}.cfv .t{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);align-items:end}.cfv .co-n{font-weight:600;font-size:17px;margin-bottom:14px;color:var(--brown-d)}.cfv .cta-row{margin-top:26px}
+/* 会社トップは3案とも横長の原画全体を見せ、小さい画面では中央の人物に寄せる。 */
+.cfv .pic{display:block;position:relative;width:100%;aspect-ratio:3;margin:clamp(28px,5vh,56px) 0 0;padding:0;border:0;background:var(--mist);cursor:pointer}
+.cfv .pic:focus-visible{outline-offset:-5px}
+.corp .rv .art{justify-content:space-between}
+.corp .rv .art button{padding-inline:7px}
+@media(max-width:360px){.corp .rv .art button{padding-inline:4px}.corp .rv .art{font-size:13px;gap:4px}}
+.cfv .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 /* 悩み：4つ並列の吹き出し */
 .wo{display:grid;grid-auto-rows:1fr;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px) clamp(16px,2.2vw,30px);margin-top:clamp(32px,4.4vw,56px)}
 .wo li{position:relative;background:var(--pale);border-radius:14px;padding:28px 34px 32px;margin-bottom:20px}.wo li:after{content:"";position:absolute;left:30px;top:calc(100% - 1px);width:30px;height:22px;background:var(--pale);clip-path:path("M0 0H30C24 6 14 18 0 22C5 14 5 7 0 0Z")}
@@ -235,8 +255,9 @@ html{scroll-padding-bottom:90px}.rv.hid{display:none}.fv .in{padding:24px var(--
 .fv-m{position:relative;right:auto;bottom:auto;width:auto;aspect-ratio:auto;flex:1;min-height:190px;margin:4px calc(var(--gut)*-1) 6px}.fv-m>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.fv .lgx{position:static}
 .fact,.cause,.fee,.two,.apply,.co,.sv{grid-template-columns:minmax(0,1fr)}.apply .l{position:static}.lfv .in,.lp-saiyo .lfv .in{grid-template-columns:1fr}.lp-saiyo .lfv .pic{order:0}.lfv .in,.lp-saiyo .lfv .in{display:flex;flex-direction:column}.lfv .tx,.lp-saiyo .lfv .tx{padding:22px var(--gut) 20px}.lfv .txt{margin-top:12px;font-size:15.5px;line-height:1.75}.lfv .tr{margin-top:12px}.lfv .cta-row{margin-top:18px}.lfv .pic{flex:1;min-height:180px}
 .ring{width:min(78%,330px)}.flow{grid-template-columns:1fr 1fr;gap:6px}.flow li,.flow li:first-child,.flow li:not(:first-child){clip-path:none;margin:0;padding:18px 16px}.loop{grid-template-columns:1fr}.co img{width:240px}.ft-b ul{margin-left:0}
-.cfv{padding-top:28px}.cfv .t{grid-template-columns:minmax(0,1fr);gap:16px}.cfv .cta-row{margin-top:18px;gap:10px}.cfv .pic{margin-top:24px;min-height:200px}
+.cfv{padding-top:28px}.cfv .t{grid-template-columns:minmax(0,1fr);gap:16px}.cfv .cta-row{margin-top:18px;gap:10px}.cfv .pic{margin-top:24px;aspect-ratio:2.1}
 .stick{display:block;position:fixed;inset:auto 0 0 0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}.stick.on{transform:none;visibility:visible}.stick .btn{width:100%;min-height:52px}.has-stick .ft-b{padding-bottom:120px}.rv{bottom:84px;left:10px}}
+@media (max-width:600px){.cfv .pic{aspect-ratio:1.53}}
 @media (max-width:640px){
 .chart .ax,.chart .ax2{font-size:13.5px}.chart .tb{font-size:14.5px}
 h2{font-size:min(25px,6.6vw)}.two h2{font-size:min(25px,6.6vw)}
