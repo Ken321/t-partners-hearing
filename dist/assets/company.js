@@ -1,14 +1,20 @@
-// 会社トップのメインビジュアルは、歯科参謀の挿絵と独立して比較する。
+// 会社トップと、各サービスのビジュアルは独立して比較する。
 (() => {
-  const hero = document.querySelector('.cfv .pic');
+  const section = document.querySelector('.cfv');
+  const hero = section.querySelector('.pic');
   const image = hero.querySelector('img');
   const choices = [
-    { key: 'town', name: '街並み', alt: image.alt },
-    { key: 'people', name: '対話', alt: '日差しの入る診療室で、歯の模型を前に患者さんと歯科衛生士が笑顔で話す様子を描いた写真風のイメージ' },
-    { key: 'paper', name: '切り絵', alt: '子どもからお年寄りまで、地域の人々と歯科医院を一本の道でつないだ切り絵' }
+    {key:'identity', name:'シンボル', alt:image.alt},
+    {key:'structure', name:'成長', width:1774, alt:'藍色のガラスの層を一本の銅色の帯が水平につなぎ、右肩上がりに連なる立体のグラフィック'},
+    {key:'meeting', name:'経営会議', width:1586, alt:'歯科医院の院長と経営支援の担当者が、診療室のそばで資料を囲む様子を描いたイメージ写真'}
   ];
-  const url = new URL(location.href);
-  let current = Math.max(0, choices.findIndex(item => item.key === url.searchParams.get('visual')));
+  // 以前の共有URLを開いた場合だけ、その時の案を表示する。
+  const archive = {
+    town:'住宅街の歯科医院でスタッフが親子を迎える風景',
+    people:'歯科衛生士と患者さんが診療室で話すイメージ写真',
+    paper:'地域の人々と歯科医院を道でつないだ切り絵'
+  };
+  const query = new URLSearchParams(location.search).get('visual');
   const group = document.createElement('span');
   group.className = 'ab art';
   group.setAttribute('role', 'group');
@@ -24,26 +30,35 @@
   });
   const art = document.querySelector('.rv .art');
   if (art) {
-    art.firstChild.textContent = 'サービス挿絵 ';
+    art.firstChild.textContent = 'サービス ';
     art.before(group);
   }
+  let current;
   function show(index, share) {
     current = index;
-    const choice = choices[index];
+    const choice = choices[index] || {key:query, name:'旧案', alt:archive[query], width:2172};
     const base = '../assets/img/company/' + choice.key;
-    if (image.getAttribute('src') !== base + '.webp') {
-      image.srcset = base + '-s.webp 1104w, ' + base + '.webp 2172w';
+    section.dataset.visual = index < 0 ? 'archive' : choice.key;
+    if (choice.width) {
+      const legacy = index < 0;
+      image.sizes = choice.key === 'meeting' ? '(max-width:900px) 100vw, 54vw' : '100vw';
+      image.srcset = base + '-s.webp ' + (legacy ? 1104 : 768) + 'w, ' + base + '.webp ' + choice.width + 'w';
       image.src = base + '.webp';
-      image.alt = choice.alt;
+    } else {
+      image.removeAttribute('srcset');
+      image.removeAttribute('sizes');
+      image.src = base + '.svg';
     }
+    image.alt = choice.alt;
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === current));
     hero.setAttribute('aria-label', choice.name + '。' + choice.alt + '。押すと次の案を表示します');
     if (share && location.protocol !== 'file:') {
-      const next = new URL(location.href);
-      next.searchParams.set('visual', choice.key);
-      history.replaceState(history.state, '', next);
+      const url = new URL(location.href);
+      url.searchParams.set('visual', choice.key);
+      history.replaceState(history.state, '', url);
     }
   }
   hero.addEventListener('click', () => show((current + 1) % choices.length, true));
-  show(current, false);
+  const initial = choices.findIndex(item => item.key === query);
+  show(Object.prototype.hasOwnProperty.call(archive,query) ? -1 : Math.max(0,initial), false);
 })();

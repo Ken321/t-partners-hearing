@@ -269,21 +269,21 @@ h1{font-size:min(38px,calc((100vw - 44px)/11))}.lfv h1{font-size:min(32px,calc((
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
 @media print{.rv,.stick{display:none}.hd{position:static}}
 
-/* 線画とアイソメの書体。見出し、図、署名の表示用書体を同時に変更する。
+/* 線画・アイソメ・スタッフ写真の書体。見出し、図、署名の表示用書体を同時に変更する。
    SB Sans の 600 は同梱した Zen Kaku Gothic New Bold の実ウェイト。 */
-html:is([data-art="line"],[data-art="iso"]) img[data-wordmark="classic"],
-html:not([data-art="line"],[data-art="iso"]) img[data-wordmark="line"]{display:none}
-html:is([data-art="line"],[data-art="iso"]){--display:var(--san);font-synthesis-weight:none}
-html:is([data-art="line"],[data-art="iso"]) :is(h1,h2,h3,.wo b,.c3 b,.ring .rc,.g-head span,.ck li,.flow b,.letter .sg b){font-weight:600}
-html:is([data-art="line"],[data-art="iso"]) h1{letter-spacing:-.018em;line-height:1.34}
-html:is([data-art="line"],[data-art="iso"]) .lfv h1{line-height:1.43}
-html:is([data-art="line"],[data-art="iso"]) h2{letter-spacing:-.012em;line-height:1.4;text-wrap:balance}
-html:is([data-art="line"],[data-art="iso"]) h3{letter-spacing:0;text-wrap:balance}
-html:is([data-art="line"],[data-art="iso"]) .fv h1 .ph:first-child{display:block}
-html:is([data-art="line"],[data-art="iso"]) .letter .say p{letter-spacing:.01em;line-height:2}
-html:is([data-art="line"],[data-art="iso"]) :is(.pin b,.facts b,.ft3 .n b){font-variant-numeric:lining-nums tabular-nums}
+html:is([data-art="line"],[data-art="iso"],[data-art="support"]) img[data-wordmark="classic"],
+html:not([data-art="line"],[data-art="iso"],[data-art="support"]) img[data-wordmark="line"]{display:none}
+html:is([data-art="line"],[data-art="iso"],[data-art="support"]){--display:var(--san);font-synthesis-weight:none}
+html:is([data-art="line"],[data-art="iso"],[data-art="support"]) :is(h1,h2,h3,.wo b,.c3 b,.ring .rc,.g-head span,.ck li,.flow b,.letter .sg b){font-weight:600}
+html:is([data-art="line"],[data-art="iso"],[data-art="support"]) h1{letter-spacing:-.018em;line-height:1.34}
+html:is([data-art="line"],[data-art="iso"],[data-art="support"]) .lfv h1{line-height:1.43}
+html:is([data-art="line"],[data-art="iso"],[data-art="support"]) h2{letter-spacing:-.012em;line-height:1.4;text-wrap:balance}
+html:is([data-art="line"],[data-art="iso"],[data-art="support"]) h3{letter-spacing:0;text-wrap:balance}
+html:is([data-art="line"],[data-art="iso"],[data-art="support"]) .fv h1 .ph:first-child{display:block}
+html:is([data-art="line"],[data-art="iso"],[data-art="support"]) .letter .say p{letter-spacing:.01em;line-height:2}
+html:is([data-art="line"],[data-art="iso"],[data-art="support"]) :is(.pin b,.facts b,.ft3 .n b){font-variant-numeric:lining-nums tabular-nums}
 @media(max-width:640px){
- html:is([data-art="line"],[data-art="iso"]) :is(.fv-t,.lfv .tx){container-type:inline-size}
- html:is([data-art="line"],[data-art="iso"]) .fv h1{font-size:min(38px,calc(100cqi / 11))}
- html:is([data-art="line"],[data-art="iso"]) .lfv h1{font-size:min(32px,calc(100cqi / 12))}
+ html:is([data-art="line"],[data-art="iso"],[data-art="support"]) :is(.fv-t,.lfv .tx){container-type:inline-size}
+ html:is([data-art="line"],[data-art="iso"],[data-art="support"]) .fv h1{font-size:min(38px,calc(100cqi / 11))}
+ html:is([data-art="line"],[data-art="iso"],[data-art="support"]) .lfv h1{font-size:min(32px,calc(100cqi / 12))}
 }

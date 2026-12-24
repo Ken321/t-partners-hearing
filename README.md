@@ -4,12 +4,14 @@
 
 ## 確認するページ
 
+会社のメイン画像とサービスの絵柄は別々に切り替えられます。経営会議と支援スタッフはAI生成のイメージです。
+
 | 制作物 | リンク |
 | --- | --- |
-| 歯科参謀 | [線画](https://ken321.github.io/t-partners-hearing/sanbo/?art=line) ・ [アイソメ](https://ken321.github.io/t-partners-hearing/sanbo/?art=iso) ・ [模型](https://ken321.github.io/t-partners-hearing/sanbo/?art=photo) |
-| T-Partners | [会社トップ](https://ken321.github.io/t-partners-hearing/company/) ・ [街並み](https://ken321.github.io/t-partners-hearing/company/?visual=town) ・ [対話](https://ken321.github.io/t-partners-hearing/company/?visual=people) ・ [切り絵](https://ken321.github.io/t-partners-hearing/company/?visual=paper) |
-| 売上のLP | [A案](https://ken321.github.io/t-partners-hearing/sanbo/lp/uriage/?h=a) ・ [B案](https://ken321.github.io/t-partners-hearing/sanbo/lp/uriage/?h=b) ・ [C案](https://ken321.github.io/t-partners-hearing/sanbo/lp/uriage/?h=c) |
-| 採用のLP | [A案](https://ken321.github.io/t-partners-hearing/sanbo/lp/saiyo/?h=a) ・ [B案](https://ken321.github.io/t-partners-hearing/sanbo/lp/saiyo/?h=b) ・ [C案](https://ken321.github.io/t-partners-hearing/sanbo/lp/saiyo/?h=c) |
+| 歯科参謀 | [線画](https://ken321.github.io/t-partners-hearing/sanbo/?art=line) ・ [アイソメ](https://ken321.github.io/t-partners-hearing/sanbo/?art=iso) ・ [模型](https://ken321.github.io/t-partners-hearing/sanbo/?art=photo) ・ [スタッフ写真](https://ken321.github.io/t-partners-hearing/sanbo/?art=support) |
+| T-Partners | [シンボル](https://ken321.github.io/t-partners-hearing/company/?visual=identity) ・ [成長](https://ken321.github.io/t-partners-hearing/company/?visual=structure) ・ [経営会議](https://ken321.github.io/t-partners-hearing/company/?visual=meeting) |
+| 売上のLP | [A案](https://ken321.github.io/t-partners-hearing/sanbo/lp/uriage/?h=a) ・ [B案](https://ken321.github.io/t-partners-hearing/sanbo/lp/uriage/?h=b) ・ [C案](https://ken321.github.io/t-partners-hearing/sanbo/lp/uriage/?h=c) ・ [スタッフ写真](https://ken321.github.io/t-partners-hearing/sanbo/lp/uriage/?art=support) |
+| 採用のLP | [A案](https://ken321.github.io/t-partners-hearing/sanbo/lp/saiyo/?h=a) ・ [B案](https://ken321.github.io/t-partners-hearing/sanbo/lp/saiyo/?h=b) ・ [C案](https://ken321.github.io/t-partners-hearing/sanbo/lp/saiyo/?h=c) ・ [スタッフ写真](https://ken321.github.io/t-partners-hearing/sanbo/lp/saiyo/?art=support) |
 | チラシ | [A4両面](https://ken321.github.io/t-partners-hearing/chirashi/歯科参謀_チラシ_A4両面.pdf) ・ [確認中の印つき](https://ken321.github.io/t-partners-hearing/chirashi/歯科参謀_チラシ_確認中の印つき.pdf) |
 | 原稿 | [依頼書から変えた箇所と追加した箇所](https://ken321.github.io/t-partners-hearing/henkouten.html) |
 
